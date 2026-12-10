@@ -10,15 +10,27 @@
   <script>
     const BASE_RAW = "https://raw.githubusercontent.com/raphafaleiros/natal/main";
 
+    // Coloque aqui os itens que existem no repositório "natal".
+    // Se quiser parear um modelo específico com uma música específica,
+    // use { glb: "13.glb", usdz: "13.usdz", mp3: "musicanatal13.mp3" }
+    const ITENS_NATAL = [
+      { glb: "13.glb", usdz: "13.usdz", mp3: "musicanatal13.mp3" }
+      // Exemplos para adicionar os demais:
+      // { glb: "1.glb", usdz: "1.usdz", mp3: "musicanatal1.mp3" },
+      // { glb: "2.glb", usdz: "2.usdz", mp3: "musicanatal2.mp3" },
+    ];
+
+    // Sorteia um item aleatório a cada abertura da página
+    const sorteado = ITENS_NATAL[Math.floor(Math.random() * ITENS_NATAL.length)];
+
     const LINK_VILA_NATAL   = `${BASE_RAW}/calendariofundo.png`;
     const LINK_BAU_FECHADO  = `${BASE_RAW}/presentefechado1.png`;
     const LINK_BAU_ABERTO   = `${BASE_RAW}/presenteaberto1.png`;
-
     const LINK_AUDIO_SINO   = `${BASE_RAW}/Efeitosonoro.mp3`;
-    const LINK_AUDIO_MUSICA = `${BASE_RAW}/musicanatal13.mp3`;
 
-    const LINK_MODELO_GLB   = `${BASE_RAW}/13.glb`;
-    const LINK_MODELO_USDZ  = `${BASE_RAW}/13.usdz`;
+    const LINK_AUDIO_MUSICA = `${BASE_RAW}/${sorteado.mp3}`;
+    const LINK_MODELO_GLB   = `${BASE_RAW}/${sorteado.glb}`;
+    const LINK_MODELO_USDZ  = `${BASE_RAW}/${sorteado.usdz}`;
   </script>
 
   <style>
