@@ -10,25 +10,48 @@
   <script>
     const BASE_RAW = "https://raw.githubusercontent.com/raphafaleiros/natal/main";
 
-    // Coloque aqui os itens que existem no repositório "natal".
-    // Se quiser parear um modelo específico com uma música específica,
-    // use { glb: "13.glb", usdz: "13.usdz", mp3: "musicanatal13.mp3" }
+    // Todos os itens de 1 a 24 (plus 05.glb / 05.usdz se quiser manter)
     const ITENS_NATAL = [
-      { glb: "13.glb", usdz: "13.usdz", mp3: "musicanatal13.mp3" }
-      // Exemplos para adicionar os demais:
-      // { glb: "1.glb", usdz: "1.usdz", mp3: "musicanatal1.mp3" },
-      // { glb: "2.glb", usdz: "2.usdz", mp3: "musicanatal2.mp3" },
+      { glb: "1.glb",  usdz: "1.usdz",  mp3: "musicanatal1.mp3" },
+      { glb: "2.glb",  usdz: "2.usdz",  mp3: "musicanatal2.mp3" },
+      { glb: "3.glb",  usdz: "3.usdz",  mp3: "musicanatal3.mp3" },
+      { glb: "4.glb",  usdz: "4.usdz",  mp3: "musicanatal4.mp3" },
+      { glb: "5.glb",  usdz: "5.usdz",  mp3: "musicanatal5.mp3" },
+      { glb: "05.glb", usdz: "05.usdz", mp3: "musicanatal5.mp3" },
+      { glb: "6.glb",  usdz: "6.usdz",  mp3: "musicanatal6.mp3" },
+      { glb: "7.glb",  usdz: "7.usdz",  mp3: "musicanatal7.mp3" },
+      { glb: "8.glb",  usdz: "8.usdz",  mp3: "musicanatal8.mp3" },
+      { glb: "9.glb",  usdz: "9.usdz",  mp3: "musicanatal9.mp3" },
+      { glb: "10.glb", usdz: "10.usdz", mp3: "musicanatal10.mp3" },
+      { glb: "11.glb", usdz: "11.usdz", mp3: "musicanatal11.mp3" },
+      { glb: "12.glb", usdz: "12.usdz", mp3: "musicanatal12.mp3" },
+      { glb: "13.glb", usdz: "13.usdz", mp3: "musicanatal13.mp3" },
+      { glb: "14.glb", usdz: "14.usdz", mp3: "musicanatal14.mp3" },
+      { glb: "15.glb", usdz: "15.usdz", mp3: "musicanatal15.mp3" },
+      { glb: "16.glb", usdz: "16.usdz", mp3: "musicanatal16.mp3" },
+      { glb: "17.glb", usdz: "17.usdz", mp3: "musicanatal17.mp3" },
+      { glb: "18.glb", usdz: "18.usdz", mp3: "musicanatal18.mp3" },
+      { glb: "19.glb", usdz: "19.usdz", mp3: "musicanatal19.mp3" },
+      { glb: "20.glb", usdz: "20.usdz", mp3: "musicanatal20.mp3" },
+      { glb: "21.glb", usdz: "21.usdz", mp3: "musicanatal21.mp3" },
+      { glb: "22.glb", usdz: "22.usdz", mp3: "musicanatal22.mp3" },
+      { glb: "23.glb", usdz: "23.usdz", mp3: "musicanatal23.mp3" },
+      { glb: "24.glb", usdz: "24.usdz", mp3: "musicanatal24.mp3" }
     ];
 
-    // Sorteia um item aleatório a cada abertura da página
+    // Sorteia um item a cada acesso
     const sorteado = ITENS_NATAL[Math.floor(Math.random() * ITENS_NATAL.length)];
+
+    // Se quiser sortear a música separada do modelo, descomente a linha abaixo:
+    // const musicaSorteada = ITENS_NATAL[Math.floor(Math.random() * ITENS_NATAL.length)].mp3;
+    const musicaSorteada = sorteado.mp3;
 
     const LINK_VILA_NATAL   = `${BASE_RAW}/calendariofundo.png`;
     const LINK_BAU_FECHADO  = `${BASE_RAW}/presentefechado1.png`;
     const LINK_BAU_ABERTO   = `${BASE_RAW}/presenteaberto1.png`;
     const LINK_AUDIO_SINO   = `${BASE_RAW}/Efeitosonoro.mp3`;
 
-    const LINK_AUDIO_MUSICA = `${BASE_RAW}/${sorteado.mp3}`;
+    const LINK_AUDIO_MUSICA = `${BASE_RAW}/${musicaSorteada}`;
     const LINK_MODELO_GLB   = `${BASE_RAW}/${sorteado.glb}`;
     const LINK_MODELO_USDZ  = `${BASE_RAW}/${sorteado.usdz}`;
   </script>
