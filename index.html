@@ -10,14 +10,13 @@
   <script>
     const BASE_RAW = "https://raw.githubusercontent.com/raphafaleiros/natal/main";
 
-    // Todos os itens de 1 a 24 (plus 05.glb / 05.usdz se quiser manter)
-    const ITENS_NATAL = [
+    // Itens aleatórios para todos os dias (1 a 23)
+    const ITENS_ALEATORIOS = [
       { glb: "1.glb",  usdz: "1.usdz",  mp3: "musicanatal1.mp3" },
       { glb: "2.glb",  usdz: "2.usdz",  mp3: "musicanatal2.mp3" },
       { glb: "3.glb",  usdz: "3.usdz",  mp3: "musicanatal3.mp3" },
       { glb: "4.glb",  usdz: "4.usdz",  mp3: "musicanatal4.mp3" },
       { glb: "5.glb",  usdz: "5.usdz",  mp3: "musicanatal5.mp3" },
-      { glb: "05.glb", usdz: "05.usdz", mp3: "musicanatal5.mp3" },
       { glb: "6.glb",  usdz: "6.usdz",  mp3: "musicanatal6.mp3" },
       { glb: "7.glb",  usdz: "7.usdz",  mp3: "musicanatal7.mp3" },
       { glb: "8.glb",  usdz: "8.usdz",  mp3: "musicanatal8.mp3" },
@@ -35,25 +34,28 @@
       { glb: "20.glb", usdz: "20.usdz", mp3: "musicanatal20.mp3" },
       { glb: "21.glb", usdz: "21.usdz", mp3: "musicanatal21.mp3" },
       { glb: "22.glb", usdz: "22.usdz", mp3: "musicanatal22.mp3" },
-      { glb: "23.glb", usdz: "23.usdz", mp3: "musicanatal23.mp3" },
-      { glb: "24.glb", usdz: "24.usdz", mp3: "musicanatal24.mp3" }
+      { glb: "23.glb", usdz: "23.usdz", mp3: "musicanatal23.mp3" }
     ];
 
-    // Sorteia um item a cada acesso
-    const sorteado = ITENS_NATAL[Math.floor(Math.random() * ITENS_NATAL.length)];
+    // Item exclusivo para 24 de dezembro (qualquer ano)
+    const ITEM_VESPERA = { glb: "24.glb", usdz: "24.usdz", mp3: "musicanatal24.mp3" };
 
-    // Se quiser sortear a música separada do modelo, descomente a linha abaixo:
-    // const musicaSorteada = ITENS_NATAL[Math.floor(Math.random() * ITENS_NATAL.length)].mp3;
-    const musicaSorteada = sorteado.mp3;
+    // Verifica a data atual (no JS, janeiro = 0 e dezembro = 11)
+    const hoje = new Date();
+    const ehVesperaDeNatal = (hoje.getMonth() === 11 && hoje.getDate() === 24);
+
+    const escolhido = ehVesperaDeNatal
+      ? ITEM_VESPERA
+      : ITENS_ALEATORIOS[Math.floor(Math.random() * ITENS_ALEATORIOS.length)];
 
     const LINK_VILA_NATAL   = `${BASE_RAW}/calendariofundo.png`;
     const LINK_BAU_FECHADO  = `${BASE_RAW}/presentefechado1.png`;
     const LINK_BAU_ABERTO   = `${BASE_RAW}/presenteaberto1.png`;
     const LINK_AUDIO_SINO   = `${BASE_RAW}/Efeitosonoro.mp3`;
 
-    const LINK_AUDIO_MUSICA = `${BASE_RAW}/${musicaSorteada}`;
-    const LINK_MODELO_GLB   = `${BASE_RAW}/${sorteado.glb}`;
-    const LINK_MODELO_USDZ  = `${BASE_RAW}/${sorteado.usdz}`;
+    const LINK_AUDIO_MUSICA = `${BASE_RAW}/${escolhido.mp3}`;
+    const LINK_MODELO_GLB   = `${BASE_RAW}/${escolhido.glb}`;
+    const LINK_MODELO_USDZ  = `${BASE_RAW}/${escolhido.usdz}`;
   </script>
 
   <style>
